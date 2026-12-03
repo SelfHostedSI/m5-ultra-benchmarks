@@ -1,0 +1,178 @@
+{
+  "run_id": "2026-11-23-glm53-4bit-solo-vs-tp2",
+  "date": "2026-11-23",
+  "hardware": {
+    "nodes": 2,
+    "chip": "Apple M5 Ultra (Mac Studio)",
+    "unified_memory_gb_per_node": 512,
+    "interconnect": "1x Thunderbolt 5, RDMA (JACCL); single-node rows use one machine",
+    "os": "macOS 27.2.1 (26B131)"
+  },
+  "runtime": {
+    "mlx_lm_rows": "mlx 0.32.4, mlx-lm 0.32.2 with local patches",
+    "omlx_rows": "oMLX 0.8",
+    "env": "MLX_METAL_FAST_SYNCH=1 on the two-node run"
+  },
+  "model": {
+    "name": "GLM-5.3",
+    "format": "MLX",
+    "disk_gb": 418.32,
+    "disk_gib": 389.59
+  },
+  "quant": "4-bit",
+  "context_tokens": [
+    1024,
+    8192,
+    32768
+  ],
+  "metrics": [
+    {
+      "label": "1 node, mlx-lm",
+      "nodes": 1,
+      "context_tokens": 1024,
+      "output_tokens": 128,
+      "decode_tok_s": 26.29,
+      "prefill_tok_s": 494.85,
+      "ttft_s": 2.07,
+      "peak_memory_gib": 390.57,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 419.37,
+      "trials": 3,
+      "load_s": 28.67
+    },
+    {
+      "label": "1 node, mlx-lm",
+      "nodes": 1,
+      "context_tokens": 8192,
+      "output_tokens": 128,
+      "decode_tok_s": 24.13,
+      "prefill_tok_s": 357.06,
+      "ttft_s": 22.944,
+      "peak_memory_gib": 392.68,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 421.64,
+      "trials": 3,
+      "load_s": 28.67
+    },
+    {
+      "label": "1 node, mlx-lm",
+      "nodes": 1,
+      "context_tokens": 32768,
+      "output_tokens": 128,
+      "decode_tok_s": 23.18,
+      "prefill_tok_s": 175.63,
+      "ttft_s": 186.576,
+      "peak_memory_gib": 400.44,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 429.97,
+      "trials": 2,
+      "load_s": 28.67
+    },
+    {
+      "label": "1 node, oMLX 0.8",
+      "nodes": 1,
+      "context_tokens": 1024,
+      "output_tokens": 128,
+      "decode_tok_s": 26.95,
+      "prefill_tok_s": 506.11,
+      "ttft_s": 2.024,
+      "peak_memory_gib": 390.63,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 419.44,
+      "trials": 3,
+      "load_s": 29.03
+    },
+    {
+      "label": "1 node, oMLX 0.8",
+      "nodes": 1,
+      "context_tokens": 8192,
+      "output_tokens": 128,
+      "decode_tok_s": 24.9,
+      "prefill_tok_s": 368.38,
+      "ttft_s": 22.239,
+      "peak_memory_gib": 393.05,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 422.03,
+      "trials": 3,
+      "load_s": 29.03
+    },
+    {
+      "label": "2 nodes, mlx-lm tensor-parallel",
+      "nodes": 2,
+      "context_tokens": 1024,
+      "output_tokens": 128,
+      "decode_tok_s": 33.26,
+      "prefill_tok_s": 694.2,
+      "ttft_s": 1.476,
+      "peak_memory_gib": 197.09,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 211.62,
+      "trials": 3,
+      "load_s": 29.16
+    },
+    {
+      "label": "2 nodes, mlx-lm tensor-parallel",
+      "nodes": 2,
+      "context_tokens": 8192,
+      "output_tokens": 128,
+      "decode_tok_s": 30.29,
+      "prefill_tok_s": 551.27,
+      "ttft_s": 14.861,
+      "peak_memory_gib": 198.22,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 212.84,
+      "trials": 3,
+      "load_s": 29.16
+    },
+    {
+      "label": "2 nodes, mlx-lm tensor-parallel",
+      "nodes": 2,
+      "context_tokens": 32768,
+      "output_tokens": 128,
+      "decode_tok_s": 29.02,
+      "prefill_tok_s": 308.35,
+      "ttft_s": 106.273,
+      "peak_memory_gib": 203.66,
+      "wall_power_w": null,
+      "peak_memory_gb_as_reported": 218.68,
+      "trials": 2,
+      "load_s": 29.16
+    }
+  ],
+  "checks": {
+    "mlx_lm_1_node": {
+      "passed": 3,
+      "total": 3,
+      "probes": [
+        "arith",
+        "decimal_audit",
+        "needle_8k"
+      ]
+    },
+    "mlx_lm_2_nodes": {
+      "passed": 3,
+      "total": 3,
+      "probes": [
+        "arith",
+        "decimal_audit",
+        "needle_8k"
+      ]
+    }
+  },
+  "command": {
+    "single_node": "python -B run_sweep.py --model <MODEL_DIR> --prompts 1024,8192,32768 --gen-tokens 128 --trials 3 --prefill-step 512 --out <OUT>",
+    "two_nodes": "MLX_METAL_FAST_SYNCH=1 mlx.launch --hostfile <HOSTFILE> --python <PYTHON> -- -B run_sweep.py --model <MODEL_DIR> --prompts 1024,8192,32768 --gen-tokens 128 --trials 3 --distributed --mode tensor --prefill-step 512 --out <OUT>",
+    "note": "run_sweep.py is a stand-in name; the harness is not part of this release."
+  },
+  "caveats": [
+    "Sweep prompts are seeded random token IDs (not natural text), greedy decoding, EOS disabled, one untimed warm-up first.",
+    "prefill step 512. 3 trials at 1k and 8k, 2 trials at 32k; medians shown, memory is the maximum.",
+    "The mlx-lm build carries local patches that are not part of this release.",
+    "The oMLX single-node run covers 1k and 8k only.",
+    "Compare like with like: mlx-lm one node vs mlx-lm two nodes. The oMLX rows are a different runtime.",
+    "MLX reports peak memory in GB (10^9 bytes). peak_memory_gib is the converted value; the reported GB figure is kept alongside.",
+    "Memory of the two-node rows was read on rank 0 only.",
+    "Wall power was not recorded."
+  ],
+  "verified_by": "Normalised by script from the raw harness JSON and cross-checked with an AI model (Claude) on 2026-12-03. Not independently reproduced by a third party."
+}

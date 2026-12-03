@@ -1,0 +1,230 @@
+{
+  "run_id": "2026-12-01-inkling2-small-oq6-vs-oq4e",
+  "date": "2026-12-01",
+  "hardware": {
+    "nodes": 1,
+    "chip": "Apple M5 Ultra (Mac Studio)",
+    "unified_memory_gb_per_node": 512,
+    "interconnect": null,
+    "os": null,
+    "gpu_wired_limit_mb": 471040
+  },
+  "runtime": {
+    "engine": "oMLX 0.8.4",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.3.dev8",
+    "speculative_decoding": "MTP enabled"
+  },
+  "model": {
+    "name": "mlx-community/Inkling-2-Small-oQ6",
+    "revision": "24a600f0856a",
+    "disk_gb": 365.97,
+    "disk_gib": 340.84,
+    "compared_with": [
+      {
+        "name": "mlx-community/Inkling-2-Small-oQ4e",
+        "disk_gb": 341.51,
+        "disk_gib": 318.06
+      },
+      {
+        "name": "DeepSeek-V4.1-Flash",
+        "disk_gb": 510.3,
+        "disk_gib": 475.25
+      }
+    ]
+  },
+  "quant": "6-bit (oQ6) vs 4-bit (oQ4e)",
+  "context_tokens": [
+    146,
+    151,
+    1336,
+    1469,
+    5304,
+    5821,
+    42715,
+    46817
+  ],
+  "metrics": [
+    {
+      "label": "Inkling-2-Small-oQ6 (6-bit)",
+      "nodes": 1,
+      "context_tokens": 1469,
+      "output_tokens": 202,
+      "decode_tok_s": 44.27,
+      "prefill_tok_s": 1198.8,
+      "ttft_s": 1.225,
+      "peak_memory_gib": 339.41,
+      "wall_power_w": null,
+      "probe": "pp_1k"
+    },
+    {
+      "label": "Inkling-2-Small-oQ6 (6-bit)",
+      "nodes": 1,
+      "context_tokens": 5821,
+      "output_tokens": 200,
+      "decode_tok_s": 42.97,
+      "prefill_tok_s": 1534.7,
+      "ttft_s": 3.793,
+      "peak_memory_gib": 339.41,
+      "wall_power_w": null,
+      "probe": "pp_4k"
+    },
+    {
+      "label": "Inkling-2-Small-oQ6 (6-bit)",
+      "nodes": 1,
+      "context_tokens": 46817,
+      "output_tokens": 232,
+      "decode_tok_s": 37.13,
+      "prefill_tok_s": 1808.6,
+      "ttft_s": 25.886,
+      "peak_memory_gib": 339.41,
+      "wall_power_w": null,
+      "probe": "pp_32k"
+    },
+    {
+      "label": "Inkling-2-Small-oQ6 (6-bit)",
+      "nodes": 1,
+      "context_tokens": 151,
+      "output_tokens": 51,
+      "decode_tok_s": 79.37,
+      "prefill_tok_s": null,
+      "ttft_s": 0.79,
+      "peak_memory_gib": 339.41,
+      "wall_power_w": null,
+      "probe": "strict_json_schema"
+    },
+    {
+      "label": "Inkling-2-Small-oQ4e (4-bit)",
+      "nodes": 1,
+      "context_tokens": 1469,
+      "output_tokens": 219,
+      "decode_tok_s": 42.93,
+      "prefill_tok_s": 1256.5,
+      "ttft_s": 1.169,
+      "peak_memory_gib": 316.66,
+      "wall_power_w": null,
+      "probe": "pp_1k"
+    },
+    {
+      "label": "Inkling-2-Small-oQ4e (4-bit)",
+      "nodes": 1,
+      "context_tokens": 5821,
+      "output_tokens": 254,
+      "decode_tok_s": 43.8,
+      "prefill_tok_s": 1608.2,
+      "ttft_s": 3.62,
+      "peak_memory_gib": 316.66,
+      "wall_power_w": null,
+      "probe": "pp_4k"
+    },
+    {
+      "label": "Inkling-2-Small-oQ4e (4-bit)",
+      "nodes": 1,
+      "context_tokens": 46817,
+      "output_tokens": 234,
+      "decode_tok_s": 42.35,
+      "prefill_tok_s": 1896.6,
+      "ttft_s": 24.684,
+      "peak_memory_gib": 316.66,
+      "wall_power_w": null,
+      "probe": "pp_32k"
+    },
+    {
+      "label": "Inkling-2-Small-oQ4e (4-bit)",
+      "nodes": 1,
+      "context_tokens": 151,
+      "output_tokens": 51,
+      "decode_tok_s": 82.64,
+      "prefill_tok_s": null,
+      "ttft_s": 0.751,
+      "peak_memory_gib": 316.66,
+      "wall_power_w": null,
+      "probe": "strict_json_schema"
+    },
+    {
+      "label": "reference: DeepSeek-V4.1-Flash",
+      "nodes": 1,
+      "context_tokens": 1336,
+      "output_tokens": 238,
+      "decode_tok_s": 48.59,
+      "prefill_tok_s": 1740.1,
+      "ttft_s": 0.768,
+      "peak_memory_gib": null,
+      "wall_power_w": null,
+      "probe": "pp_1k"
+    },
+    {
+      "label": "reference: DeepSeek-V4.1-Flash",
+      "nodes": 1,
+      "context_tokens": 5304,
+      "output_tokens": 221,
+      "decode_tok_s": 44.83,
+      "prefill_tok_s": 2982.4,
+      "ttft_s": 1.778,
+      "peak_memory_gib": null,
+      "wall_power_w": null,
+      "probe": "pp_4k"
+    },
+    {
+      "label": "reference: DeepSeek-V4.1-Flash",
+      "nodes": 1,
+      "context_tokens": 42715,
+      "output_tokens": 237,
+      "decode_tok_s": 44.25,
+      "prefill_tok_s": 3896.8,
+      "ttft_s": 10.962,
+      "peak_memory_gib": null,
+      "wall_power_w": null,
+      "probe": "pp_32k"
+    },
+    {
+      "label": "reference: DeepSeek-V4.1-Flash",
+      "nodes": 1,
+      "context_tokens": 146,
+      "output_tokens": 37,
+      "decode_tok_s": 103.88,
+      "prefill_tok_s": null,
+      "ttft_s": 0.542,
+      "peak_memory_gib": null,
+      "wall_power_w": null,
+      "probe": "strict_json_schema"
+    }
+  ],
+  "checks": {
+    "Inkling-2-Small-oQ6 (6-bit)": {
+      "passed": 9,
+      "total": 10,
+      "failed": [
+        "graphic_svg_gen"
+      ]
+    },
+    "Inkling-2-Small-oQ4e (4-bit)": {
+      "passed": 9,
+      "total": 10,
+      "failed": [
+        "graphic_svg_gen"
+      ]
+    },
+    "reference: DeepSeek-V4.1-Flash": {
+      "passed": 9,
+      "total": 10,
+      "failed": [
+        "graphic_svg_gen"
+      ]
+    }
+  },
+  "command": {
+    "server": "omlx serve --model-dir <MODEL_DIR> --base-path <BASE_DIR> --port <PORT> --log-level info",
+    "client": "streaming /v1/chat/completions, sweep: max_tokens 256, temperature 0.2, top_p 0.95, reasoning off"
+  },
+  "caveats": [
+    "Timings are client-side: TTFT is the first streamed chunk, prefill_tok_s is prompt tokens divided by TTFT, decode_tok_s includes speculative decoding.",
+    "The nominal 1k/4k/32k prompts tokenised to 1,469 / 5,821 / 46,817 tokens for Inkling and 1,336 / 5,304 / 42,715 for DeepSeek. One trial each.",
+    "peak_memory_gib is the highest process RSS sampled between probes, not a continuous peak.",
+    "Swap did not grow during either Inkling suite (332 MiB already in use before and after).",
+    "9 of 10 probes passed for every model. The failing probe is the SVG graphic generation with thinking enabled.",
+    "The DeepSeek rows are a reference only: second machine of the same type, an already running service, engine version not captured in the raw file, memory and swap not measured.",
+    "Wall power was not recorded."
+  ],
+  "verified_by": "Normalised by script from the raw harness JSON and cross-checked with an AI model (Claude) on 2026-12-03. Not independently reproduced by a third party."
+}
