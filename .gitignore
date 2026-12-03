@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.env
+.env*
+# model weights never belong here
+*.safetensors
+*.gguf
+# cluster host files contain machine addresses
+*hostfile*.json
+jaccl-*.json
